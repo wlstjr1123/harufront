@@ -44,7 +44,7 @@ const KanbanColumn = ({ kanbanColumnItem, index }) => {
   return (
     <div className={classNames('kanban-column', { 'form-added': showForm })}>
       <SockJsClient
-          url={`${GCP_API_URL}/haru/socket`}
+          url={`${API_URL}/haru/socket`}
           topics={[`/topic/kanban/task/add/${window.sessionStorage.getItem("authUserNo")}/${projectNo}`]}
           onMessage={socketData => {socketCallback(socketData)}}
           ref={$websocket}

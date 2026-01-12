@@ -1,6 +1,6 @@
 import moment from 'moment';
 import React, { useContext, useEffect, useReducer, useRef, useState } from 'react';
-import { GCP_API_URL } from '../../config';
+import { GCP_API_URL, API_URL } from '../../config';
 import AppContext, { KanbanContext } from '../../context/Context';
 import { arrayReducer } from '../../reducers/arrayReducer';
 import SockJsClient from 'react-stomp';
@@ -218,7 +218,7 @@ const KanbanProvider = ({ children, curprojectNo, curmembers, curprojectTitle })
     <>
       <SockJsClient
         // url={`${GCP_API_URL}/haru/socket`}
-        url={`${GCP_API_URL}/haru/socket`}
+        url={`${API_URL}/haru/socket`}
         topics={[``]}
         onMessage={sock => {}}
         ref={$websocket}

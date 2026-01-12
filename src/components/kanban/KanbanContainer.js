@@ -2,7 +2,7 @@ import is from 'is_js';
 import React, { Fragment, useContext, useEffect, useRef, useState } from 'react';
 import { DragDropContext } from 'react-beautiful-dnd';
 import SockJsClient from 'react-stomp';
-import { GCP_API_URL } from '../../config';
+import { GCP_API_URL, API_URL } from '../../config';
 import AppContext, { KanbanContext } from '../../context/Context';
 import AddAnotherList from './AddAnotherList';
 import KanbanColumn from './KanbanColumn';
@@ -106,7 +106,7 @@ const KanbanContainer = () => {
   return (
     <Fragment>
       <SockJsClient
-        url={`${GCP_API_URL}/haru/socket`}
+        url={`${API_URL}/haru/socket`}
         topics={[`/topic/kanban/task/move/${window.sessionStorage.getItem('authUserNo')}/${projectNo}`]}
         onMessage={socketData => {
           socketCallback(socketData);

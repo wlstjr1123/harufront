@@ -202,7 +202,7 @@ const NotificationDropdown = () => {
       }}
     >
       <SockJsClient
-          url={`${GCP_API_URL}/haru/socket`}
+          url={`${API_URL}/haru/socket`}
           topics={[`/topic/kanban/tasklist/add/notice/${window.sessionStorage.getItem("authUserNo")}`]}
           onMessage={socketData => {socketCallback(socketData)}}
           ref={(client) => {

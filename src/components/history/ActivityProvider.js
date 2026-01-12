@@ -1,7 +1,7 @@
 import moment from 'moment';
 import React, { useContext, useEffect, useRef } from 'react';
 import SockJsClient from 'react-stomp';
-import { GCP_API_URL } from '../../config';
+import { GCP_API_URL, API_URL } from '../../config';
 import AppContext, { ActivityContext } from '../../context/Context';
 
 const ActivityProvider = ({ children }) => {
@@ -147,7 +147,7 @@ const ActivityProvider = ({ children }) => {
     <>
       <SockJsClient
         // url={`${GCP_API_URL}/haru/socket`}
-        url={`${GCP_API_URL}/haru/socket`}
+        url={`${API_URL}/haru/socket`}
         topics={[`/topic/history/all/${window.sessionStorage.getItem('authUserNo')}`]}
         onMessage={sock => {
           console.log('sockjsclient :::: 여기까지 왔니');

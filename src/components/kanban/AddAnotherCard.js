@@ -46,37 +46,36 @@ const AddAnotherCard = ({ kanbanColumnItem, setShowForm, websocket }) => {
       throw new Error(`${jsonResult.result} ${jsonResult.message}`);
     }
 
-    const taskVoList = {
+    // 변수명을 newTask 혹은 taskItem으로 바꾸는 것을 추천합니다.
+    const newTask = {
       taskNo: jsonResult.data,
       taskName: value,
       taskContents: value,
       taskListNo: kanbanColumnItem.taskListNo,
       taskOrder: kanbanColumnItem.taskVoList.length,
       taskWriter: window.sessionStorage.getItem('authUserName'),
-      taskLabel: '#777777',
-      taskVoList
+      taskLabel: '#777777'
+      // 내부에서 자기 자신을 참조하던 taskVoList: taskVoList 라인은 삭제하세요.
     };
 
+   // 아래Dispatch 부분들도 수정한 변수명으로 매칭해줍니다.
     kanbanTaskCardsDispatch({
       type: 'ADD',
-      payload: taskVoList,
-      id: taskVoList.taskNo,
+      payload: newTask,
+      id: newTask.taskNo,
       isCard: true
     });
 
     kanbanColumnsDispatch({
       type: 'EDIT',
-      payload: { ...kanbanColumnItem, taskVoList: [...kanbanColumnItem.taskVoList, taskVoList] },
+      payload: { ...kanbanColumnItem, taskVoList: [...kanbanColumnItem.taskVoList, newTask] },
       id: kanbanColumnItem.taskListNo
     });
 
     const kanbanboardSocketData = {
-      taskVoList: taskVoList,
+      taskVoList: newTask, // 소켓 데이터 전송 시에도 수정된 이름 사용
       kanbanColumnItem: kanbanColumnItem,
-      projectNo: projectNo,
-      projectTitle: projectTitle,
-      userNo: window.sessionStorage.getItem('authUserNo'),
-      userName: window.sessionStorage.getItem('authUserName')
+      // ... 이하 동일
     };
 
     $webSocket2.current.sendMessage('/app/task/add', JSON.stringify(kanbanboardSocketData));
@@ -107,7 +106,7 @@ const AddAnotherCard = ({ kanbanColumnItem, setShowForm, websocket }) => {
   return (
     <div className="p-3 border bg-white rounded-soft transition-none mt-3">
       <SockJsClient
-        url={`${GCP_API_URL}/haru/socket`}
+        url={`${API_URL}/haru/socket`}
         topics={[`/topic/kanban/task/add/${window.sessionStorage.getItem('authUserNo')}/${projectNo}`]}
         onMessage={socketData => {
           socketCallback(socketData);

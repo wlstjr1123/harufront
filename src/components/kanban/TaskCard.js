@@ -124,7 +124,7 @@ const TaskCard = ({ taskCardItemId, taskCard, taskCardImage, taskCardIndex }) =>
           style={provided.draggableProps.style}
         >
           <SockJsClient
-            url={`${GCP_API_URL}/haru/socket`}
+            url={`${API_URL}/haru/socket`}
             topics={[`/topic/kanban/task/delete/${window.sessionStorage.getItem('authUserNo')}/${projectNo}`]}
             onMessage={socketData => {
               socketCallback(socketData);
